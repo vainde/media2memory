@@ -1,8 +1,4 @@
 COMMON_FPS = 24;
-MIN_COMPRESSION_RATE = 100;
-MAX_COMPRESSION_RATE = 200;
-
-// uses the image getTotalBits function
 
 // Gets the number of bits per second
 function getBitsPerSecond(bits){
@@ -11,7 +7,10 @@ function getBitsPerSecond(bits){
 
 // Gets the total number of bits the video has
 function getTotalBits(bitsPerSecond, minutes){
-  return bitsPerSecond * minutes;
+  return bitsPerSecond * (minutes * 60);
 }
 
-
+module.exports = {
+  getBitsPerSecond,
+  getTotalBits
+}

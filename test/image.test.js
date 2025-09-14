@@ -21,3 +21,9 @@ test('0 x 0 image results in an error', () => {
     image.getPixels(0, 0)
   }).toThrow("width must be greater than 0")
 });
+
+test('10 x 10 image results in 2400 bits', () => {
+  pixels = image.getPixels(10, 10);
+  expect(image.getTotalBits(pixels)).toBe(2400)
+})
+
